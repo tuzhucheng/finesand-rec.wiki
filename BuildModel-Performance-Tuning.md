@@ -30,3 +30,5 @@ We can further improve this by using an integer to represent a transaction rathe
 type ChangeContextMap = collection.Map[(String, String, String),collection.mutable.Set[Int]]
 type CodeContextMap = collection.Map[String,collection.mutable.Set[Int]]
 ```
+
+Finally, we can add a cache for looking up occurrence and co-occurrence of atomic changes and code tokens. This is simply a map from a single or pair of change context or code token to an integer indicating the count. After this [change](https://github.com/tuzhucheng/finesand-rec/commit/08160466c206f89343b452f34c61646a979fa38a) the performance on the log4j repository was improved from 4 minutes to 2 minutes.
